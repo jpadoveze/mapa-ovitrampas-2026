@@ -157,6 +157,44 @@
       margin-top: 6px;
     }
 
+
+    /* Botão flutuante de Tela Cheia */
+    .fs-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 2000;
+      background: #0f172a;
+      color: #ffffff;
+      border: 2px solid #38bdf8;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .fs-btn:hover { background: #1e293b; transform: scale(1.04); }
+
+    /* Quando o mapa está em modo Tela Cheia (funciona em Android e iOS) */
+    body.map-fullscreen header,
+    body.map-fullscreen aside {
+      display: none !important;
+    }
+    body.map-fullscreen .main {
+      height: 100vh !important;
+      height: 100dvh !important;
+    }
+    body.map-fullscreen #map {
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+    }
+
     @media (max-width: 768px) {
       .main { flex-direction: column; }
       aside { width: 100%; max-height: 220px; border-right: none; border-bottom: 1px solid #e2e8f0; }
@@ -220,22 +258,22 @@
     <div id="map"></div>
   </div>
 
+  <button class="fs-btn" id="fsToggleBtn" onclick="toggleFullscreen()" title="Alternar Tela Cheia">
+    <span id="fsIcon">⛶</span>
+    <span id="fsText">Tela cheia</span>
+  </button>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const ovitrampas = [{"id": 1, "lat": -21.9144123, "lon": -50.5256691, "ovos": 4458}, {"id": 2, "lat": -21.9160375, "lon": -50.5281701, "ovos": 886}, {"id": 3, "lat": -21.9181932, "lon": -50.5300094, "ovos": 2409}, {"id": 4, "lat": -21.9237818, "lon": -50.5305692, "ovos": 6680}, {"id": 5, "lat": -21.9252795, "lon": -50.5356641, "ovos": 3148}, {"id": 6, "lat": -21.9265897, "lon": -50.5343635, "ovos": 415}, {"id": 7, "lat": -21.9302482, "lon": -50.5312681, "ovos": 829}, {"id": 8, "lat": -21.9217189, "lon": -50.5256528, "ovos": 2283}, {"id": 9, "lat": -21.9167452, "lon": -50.5237188, "ovos": 3567}, {"id": 10, "lat": -21.9186353, "lon": -50.5155897, "ovos": 3920}, {"id": 11, "lat": -21.9244744, "lon": -50.5227322, "ovos": 1937}, {"id": 12, "lat": -21.9372429, "lon": -50.5286963, "ovos": 907}, {"id": 13, "lat": -21.9389337, "lon": -50.5248342, "ovos": 1042}, {"id": 14, "lat": -21.9295302, "lon": -50.5283976, "ovos": 1099}, {"id": 15, "lat": -21.9386222, "lon": -50.5320243, "ovos": 1351}, {"id": 16, "lat": -21.9318046, "lon": -50.5347053, "ovos": 295}, {"id": 17, "lat": -21.9357671, "lon": -50.5272314, "ovos": 7809}, {"id": 18, "lat": -21.9222238, "lon": -50.5192829, "ovos": 2663}, {"id": 19, "lat": -21.9258697, "lon": -50.5233892, "ovos": 7886}, {"id": 20, "lat": -21.9241423, "lon": -50.5173921, "ovos": 2261}, {"id": 21, "lat": -21.9285045, "lon": -50.5196268, "ovos": 2451}, {"id": 22, "lat": -21.9308633, "lon": -50.5222153, "ovos": 2186}, {"id": 23, "lat": -21.9335587, "lon": -50.5243317, "ovos": 9160}, {"id": 24, "lat": -21.9469893, "lon": -50.5308299, "ovos": 1821}, {"id": 25, "lat": -21.9454947, "lon": -50.5277279, "ovos": 648}, {"id": 26, "lat": -21.9454285, "lon": -50.5252644, "ovos": 3778}, {"id": 27, "lat": -21.9424676, "lon": -50.5164408, "ovos": 1440}, {"id": 28, "lat": -21.9429074, "lon": -50.5158821, "ovos": 3007}, {"id": 29, "lat": -21.9468266, "lon": -50.5164481, "ovos": 3984}, {"id": 30, "lat": -21.9475798, "lon": -50.5128463, "ovos": 3715}, {"id": 31, "lat": -21.9461873, "lon": -50.5090197, "ovos": 5717}, {"id": 32, "lat": -21.9438526, "lon": -50.5217883, "ovos": 575}, {"id": 33, "lat": -21.9219811, "lon": -50.5139193, "ovos": 1957}, {"id": 34, "lat": -21.9247547, "lon": -50.5101503, "ovos": 2342}, {"id": 35, "lat": -21.9220045, "lon": -50.5060047, "ovos": 1253}, {"id": 36, "lat": -21.9280085, "lon": -50.5155188, "ovos": 2264}, {"id": 37, "lat": -21.9316281, "lon": -50.5136594, "ovos": 3215}, {"id": 38, "lat": -21.9315571, "lon": -50.5178913, "ovos": 292}, {"id": 39, "lat": -21.9338727, "lon": -50.5210305, "ovos": 609}, {"id": 40, "lat": -21.9281151, "lon": -50.5101996, "ovos": 1750}, {"id": 41, "lat": -21.9379611, "lon": -50.5209531, "ovos": 1499}, {"id": 42, "lat": -21.9352759, "lon": -50.5160475, "ovos": 3518}, {"id": 43, "lat": -21.9381755, "lon": -50.5068392, "ovos": 1056}, {"id": 44, "lat": -21.9387647, "lon": -50.5144601, "ovos": 1491}, {"id": 45, "lat": -21.9420765, "lon": -50.5113828, "ovos": 1525}, {"id": 46, "lat": -21.9419286, "lon": -50.5055278, "ovos": 1270}, {"id": 47, "lat": -21.9345566, "lon": -50.5088559, "ovos": 2633}, {"id": 48, "lat": -21.9335955, "lon": -50.4991755, "ovos": 7725}, {"id": 49, "lat": -21.9414345, "lon": -50.5015158, "ovos": 886}, {"id": 50, "lat": -21.9389152, "lon": -50.5014433, "ovos": 3607}, {"id": 51, "lat": -21.9362631, "lon": -50.4989582, "ovos": 1240}, {"id": 52, "lat": -21.9417344, "lon": -50.4989146, "ovos": 5265}, {"id": 53, "lat": -21.9413418, "lon": -50.4952491, "ovos": 3452}, {"id": 54, "lat": -21.9449656, "lon": -50.4955302, "ovos": 3033}, {"id": 55, "lat": -21.9412179, "lon": -50.4875592, "ovos": 10692}, {"id": 56, "lat": -21.9485004, "lon": -50.5045429, "ovos": 799}, {"id": 57, "lat": -21.9468281, "lon": -50.5022734, "ovos": 927}, {"id": 58, "lat": -21.9506418, "lon": -50.5018557, "ovos": 2020}, {"id": 59, "lat": -21.9470331, "lon": -50.4936979, "ovos": 2967}, {"id": 60, "lat": -21.9350914, "lon": -50.5032476, "ovos": 3451}, {"id": 61, "lat": -21.9319548, "lon": -50.5064381, "ovos": 1919}, {"id": 62, "lat": -21.9287302, "lon": -50.5028176, "ovos": 1015}, {"id": 63, "lat": -21.9234122, "lon": -50.5016004, "ovos": 1584}, {"id": 64, "lat": -21.9204139, "lon": -50.4970531, "ovos": 564}, {"id": 65, "lat": -21.9153421, "lon": -50.4936013, "ovos": 2347}, {"id": 66, "lat": -21.9219218, "lon": -50.4905905, "ovos": 6588}, {"id": 67, "lat": -21.9258559, "lon": -50.4906279, "ovos": 1010}, {"id": 68, "lat": -21.9240941, "lon": -50.4942066, "ovos": 2778}, {"id": 69, "lat": -21.9307078, "lon": -50.4907051, "ovos": 1797}, {"id": 70, "lat": -21.9277851, "lon": -50.4937785, "ovos": 1956}, {"id": 71, "lat": -21.9344112, "lon": -50.4945549, "ovos": 3890}, {"id": 72, "lat": -21.9364434, "lon": -50.4908526, "ovos": 1887}, {"id": 73, "lat": -21.9359175, "lon": -50.4838579, "ovos": 1893}, {"id": 74, "lat": -21.9313645, "lon": -50.4738759, "ovos": 2210}, {"id": 75, "lat": -21.9320424, "lon": -50.4864282, "ovos": 963}, {"id": 76, "lat": -21.9311592, "lon": -50.4828041, "ovos": 2181}, {"id": 77, "lat": -21.9271976, "lon": -50.4818471, "ovos": 3418}, {"id": 78, "lat": -21.9321245, "lon": -50.5301715, "ovos": 656}, {"id": 79, "lat": -21.9291837, "lon": -50.5049228, "ovos": 5425}, {"id": 80, "lat": -21.9305211, "lon": -50.5010763, "ovos": 5172}];
 
     const map = L.map('map').setView([-21.932871, -50.510625], 14);
 
-    // Mapas base gratuitos sem API Key e que funcionam em arquivos locais (file://)
-    const ruas = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, TomTom, Garmin, FAO, NOAA, USGS',
+    // Mapa base OpenStreetMap atualizado (ideal para GitHub Pages / HTTPS)
+    const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19
     }).addTo(map);
-
-    const topo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; Esri',
-      maxZoom: 19
-    });
 
     const satelite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye',
@@ -243,9 +281,8 @@
     });
 
     L.control.layers({
-      "Ruas (Esri)": ruas,
-      "Topográfico": topo,
-      "Satélite": satelite
+      "OpenStreetMap (Atualizado)": osm,
+      "Satélite (Esri)": satelite
     }).addTo(map);
 
     function getRisk(ovos) {
@@ -320,6 +357,39 @@
       const bounds = L.latLngBounds(ovitrampas.map(o => [o.lat, o.lon]));
       map.fitBounds(bounds, { padding: [40, 40] });
     }
+
+    function toggleFullscreen() {
+      const isFs = document.body.classList.toggle('map-fullscreen');
+      const icon = document.getElementById('fsIcon');
+      const text = document.getElementById('fsText');
+
+      if (isFs) {
+        icon.textContent = '✕';
+        text.textContent = 'Sair da tela cheia';
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } else {
+        icon.textContent = '⛶';
+        text.textContent = 'Tela cheia';
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      // Garante que o Leaflet redimensione o mapa corretamente
+      setTimeout(() => map.invalidateSize(), 150);
+    }
+
+    // Sincroniza se o usuário sair do fullscreen pelo botão Voltar ou Esc
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && document.body.classList.contains('map-fullscreen')) {
+        document.body.classList.remove('map-fullscreen');
+        document.getElementById('fsIcon').textContent = '⛶';
+        document.getElementById('fsText').textContent = 'Tela cheia';
+        setTimeout(() => map.invalidateSize(), 150);
+      }
+    });
 
     renderMarkers();
     resetView();
