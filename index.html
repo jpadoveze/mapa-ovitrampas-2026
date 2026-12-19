@@ -179,6 +179,7 @@
       transition: transform 0.12s ease, background 0.15s ease;
     }
     .fs-btn:hover { background: #1e293b; transform: scale(1.04); }
+    .layer-btn { bottom: 68px; }
 
     /* Quando o mapa está em modo Tela Cheia (funciona em Android e iOS) */
     body.map-fullscreen header,
@@ -258,6 +259,11 @@
     <div id="map"></div>
   </div>
 
+  <button class="fs-btn layer-btn" id="btnCamada" onclick="alternarCamada()" title="Alternar entre Ruas e Satélite">
+    <span id="layerIcon">🛰️</span>
+    <span id="layerText">Ver Satélite</span>
+  </button>
+
   <button class="fs-btn" id="fsToggleBtn" onclick="toggleFullscreen()" title="Alternar Tela Cheia">
     <span id="fsIcon">⛶</span>
     <span id="fsText">Tela cheia</span>
@@ -280,10 +286,24 @@
       maxZoom: 19
     });
 
-    L.control.layers({
-      "OpenStreetMap (Atualizado)": osm,
-      "Satélite (Esri)": satelite
-    }).addTo(map);
+    let emSatelite = false;
+    function alternarCamada() {
+      const icon = document.getElementById('layerIcon');
+      const text = document.getElementById('layerText');
+      if (!emSatelite) {
+        map.removeLayer(osm);
+        satelite.addTo(map);
+        icon.textContent = '🗺️';
+        text.textContent = 'Ver Ruas';
+        emSatelite = true;
+      } else {
+        map.removeLayer(satelite);
+        osm.addTo(map);
+        icon.textContent = '🛰️';
+        text.textContent = 'Ver Satélite';
+        emSatelite = false;
+      }
+    }
 
     function getRisk(ovos) {
       if (ovos >= 5000) return { key: 'critico', label: 'Crítico', bg: '#d73027', fg: '#ffffff' };
