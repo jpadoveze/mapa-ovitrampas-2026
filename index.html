@@ -213,19 +213,34 @@
     .size-control-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 6px;
     }
-    .size-control input[type="range"] {
+    .size-btn {
       flex: 1;
-      accent-color: #0284c7;
+      padding: 6px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s;
+    }
+    .size-btn:hover { background: #e2e8f0; }
+    .size-btn-reset {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      flex: 1.4;
     }
     .size-val {
       font-size: 0.8rem;
       font-weight: 700;
       color: #0f172a;
-      min-width: 36px;
-      text-align: right;
+      min-width: 38px;
+      text-align: center;
     }
 
     @media (max-width: 768px) {
@@ -282,12 +297,12 @@
         <button class="btn btn-secondary" id="toggleCompactBtn" onclick="toggleCompact()">Mostrar apenas nº (compacto)</button>
         <button class="btn btn-secondary" onclick="resetView()">Centralizar todas as 80</button>
         <div class="size-control">
-          <div style="font-size:0.82rem; font-weight:600; color:#334155;">Tamanho dos círculos</div>
+          <div style="font-size:0.82rem; font-weight:600; color:#334155;">Tamanho dos ícones</div>
           <div class="size-control-row">
-            <span style="font-size:0.75rem; color:#64748b;">−</span>
-            <input type="range" id="circleSizeSlider" min="24" max="72" value="44" step="2" oninput="updateCircleSize(this.value)" />
-            <span style="font-size:0.75rem; color:#64748b;">+</span>
+            <button type="button" class="size-btn" onclick="changeCircleSize(-4)" title="Diminuir tamanho">−</button>
             <span class="size-val" id="circleSizeVal">44px</span>
+            <button type="button" class="size-btn" onclick="changeCircleSize(4)" title="Aumentar tamanho">+</button>
+            <button type="button" class="size-btn size-btn-reset" onclick="updateCircleSize(44)" title="Voltar ao tamanho padrão">Padrão</button>
           </div>
         </div>
       </div>
@@ -390,14 +405,19 @@
 
     document.querySelectorAll('.risk-filter').forEach(cb => cb.addEventListener('change', renderMarkers));
 
+    let currentCircleSize = 44;
     function updateCircleSize(val) {
-      const size = parseInt(val, 10);
+      const size = Math.min(72, Math.max(24, parseInt(val, 10)));
+      currentCircleSize = size;
       const root = document.documentElement;
       root.style.setProperty('--circle-size', size + 'px');
       root.style.setProperty('--circle-font-num', Math.max(8, size * 0.27).toFixed(1) + 'px');
       root.style.setProperty('--circle-font-ovos', Math.max(6.5, size * 0.215).toFixed(1) + 'px');
       root.style.setProperty('--circle-border', Math.max(1, size * 0.045).toFixed(1) + 'px');
       document.getElementById('circleSizeVal').textContent = size + 'px';
+    }
+    function changeCircleSize(delta) {
+      updateCircleSize(currentCircleSize + delta);
     }
 
     function toggleCompact() {
